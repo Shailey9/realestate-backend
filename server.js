@@ -251,8 +251,9 @@ const app = createApp();
 
 if (require.main === module) {
   const PORT = process.env.PORT || 4000;
-  app.listen(PORT, () => {
-    console.log(`Gurugram Realty API running on http://localhost:${PORT}`);
+  // bind to 0.0.0.0 so cloud proxies (Render etc.) can reach it over IPv4
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Gurugram Realty API running on port ${PORT}`);
     console.log(`  GET  /api/dashboard`);
     console.log(`  GET  /api/properties`);
     console.log(`  POST /api/properties`);
