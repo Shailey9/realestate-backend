@@ -1,0 +1,14 @@
+# Render Blueprint — Gurugram Realty backend API (standalone).
+# On render.com: New + → Blueprint → pick the realestate-backend repo → Apply.
+services:
+  - type: web
+    name: realestate-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
